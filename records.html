@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>15 Puzzle - Rekordi</title>
+    <link rel="stylesheet" href="records.css">
+</head>
+<body>
+    <div id="container">
+        <header>
+            <h1>Rekordi</h1>
+            <p>Tvoji rezultati za posamezne velikosti igralne plošče.</p>
+        </header>
+        <main>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Velikost</th>
+                            <th>Najboljši čas</th>
+                            <th>Najmanj potez</th>
+                            <th>Odigrane igre</th>
+                            <th>Zmage</th>
+                            <th>Uspešnost</th>
+                        </tr>
+                    </thead>
+                    <tbody id="records-body"></tbody>
+                </table>
+            </div>
+            <p id="empty-message" class="hidden">Še nimaš shranjenih rezultatov. Zaigraj prvo igro!</p>
+            <button onclick="window.location.href='index.html'">⌂ Glavni meni</button>
+            <button class="clear-btn" onclick="izbrisiRekorde()">Izbriši vse rekorde</button>
+        </main>
+    </div>
+    <script src="storage.js"></script>
+    <script>
+        function naloziRekorde(){
+            var telo = document.getElementById("records-body");
+            telo.innerHTML = "";
+            var stevilo = 0;
+            for(var v=3;v<=10;v++){
+                var p = dobiStatistiko(v);
+                if(p.gamesPlayed > 0){
+                    stevilo++;
+                    var uspeh = Math.round(p.gamesWon / p.gamesPlayed * 100);
+                    var vrstica = document.createElement("tr");
+                    vrstica.innerHTML = "<td>" + v + " × " + v + "</td><td>" + formatirajCas(p.bestTime) + "</td><td>" + (p.bestMoves === null ? "-" : p.bestMoves) + "</td><td>" + p.gamesPlayed + "</td><td>" + p.gamesWon + "</td><td>" + uspeh + "%</td>";
+                    telo.appendChild(vrstica);
+                }
+            }
+            document.getElementById("empty-message").classList.toggle("hidden", stevilo > 0);
+        }
+        function izbrisiRekorde(){
+            if(confirm("Ali res želiš izbrisati vse rekorde?")){
+                localStorage.removeItem(KLJUC_REKORDOV);
+                naloziRekorde();
+            }
+        }
+        naloziRekorde();
+    </script>
+</body>
+</html>

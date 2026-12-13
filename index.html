@@ -1,22 +1,88 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>15 Puzzle - New Game</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div id="container">
-        <div id="show">
-            <a id="time">Čas: 0</a><br>
-            <a id="stpotez">Število opravljenih potez: 0</a>
-            <br><br>
-            <button id="res" onclick="nakljucno()"><b>RESITIRAJ</b></button>
-        </div>
-        
-        <div id="map"></div>
+        <header>
+            <h1>15 Puzzle</h1>
+            <p>Izberi velikost igralne plošče in začni igrati.</p>
+            <a class="nav-link" href="records.html">Oglej si rekorde</a>
+        </header>
+
+        <main>
+            <h2>Izberi velikost</h2>
+            <div id="sizes">
+                <button onclick="zacniIgro(3)">3 × 3</button>
+                <button onclick="zacniIgro(4)">4 × 4</button>
+                <button onclick="zacniIgro(5)">5 × 5</button>
+                <button onclick="zacniIgro(7)">7 × 7</button>
+            </div>
+
+            <div id="custom">
+                <h3>Custom velikost</h3>
+                <div id="custom-input">
+                    <input type="number" id="velikost" min="3" max="10" value="6">
+                    <span>×</span>
+                    <span id="velikost-prikaz">6</span>
+                </div>
+                <button id="custom-btn" onclick="customIgra()">Začni igro</button>
+                <p>Izberi velikost med 3 × 3 in 10 × 10.</p>
+            </div>
+        </main>
+
+        <section id="quick-records">
+            <h2>Tvoji najboljši rezultati</h2>
+            <div id="record-preview">Nalagam rekorde ...</div>
+        </section>
+
+        <footer>
+            <p>Made by <a href="https://deticek.vercel.app">Aleks</a> with HTML, CSS & JavaScript</p>
+        </footer>
     </div>
+
+    <script src="storage.js"></script>
+    <script>
+        function zacniIgro(velikost){
+            window.location.href = "game.html?velikost=" + velikost;
+        }
+
+        function customIgra(){
+            var velikost = parseInt(document.getElementById("velikost").value);
+            if(isNaN(velikost) || velikost < 3 || velikost > 10){
+                alert("Velikost mora biti med 3 in 10!");
+                return;
+            }
+            zacniIgro(velikost);
+        }
+
+        document.getElementById("velikost").addEventListener("input", function(){
+            document.getElementById("velikost-prikaz").textContent = this.value || "?";
+        });
+
+        function prikaziRekorde(){
+            var element = document.getElementById("record-preview");
+            var velikosti = [3, 4, 5, 6, 7, 8, 9, 10];
+            var html = "<div class='record-grid'>";
+            for(var i=0;i<velikosti.length;i++){
+                var v = velikosti[i];
+                var podatki = dobiStatistiko(v);
+                if(podatki.gamesPlayed > 0){
+                    html += "<div class='record-card'><b>" + v + " × " + v + "</b><span> Najboljši čas: " + formatirajCas(podatki.bestTime) + "</span><span> Najmanj potez: " + (podatki.bestMoves === null ? "-" : podatki.bestMoves) + "</span></div>";
+                }
+            }
+            html += "</div>";
+            if(html === "<div class='record-grid'></div>"){
+                element.innerHTML = "Še nimaš shranjenih rezultatov. Zaigraj prvo igro!";
+            }else{
+                element.innerHTML = html;
+            }
+        }
+        prikaziRekorde();
+    </script>
 </body>
-<script src="script.js"></script>
 </html>

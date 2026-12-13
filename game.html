@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>15 Puzzle - Igra</title>
+    <link rel="stylesheet" href="game.css">
+</head>
+<body>
+    <div id="container">
+        <header>
+            <h1>15 Puzzle</h1>
+            <p id="level">Velikost: -</p>
+        </header>
+
+        <section id="show">
+            <div class="stats">
+                <div><span>Čas</span><strong id="time">00:00</strong></div>
+                <div><span>Poteze</span><strong id="stpotez">0</strong></div>
+                <div><span>Najboljši čas</span><strong id="best-time">-</strong></div>
+            </div>
+            <div class="actions">
+                <button id="undo-btn" onclick="razveljavi()">↶ Undo</button>
+                <button onclick="namig()">💡 Hint</button>
+                <button onclick="preklopiPavzo()" id="pause-btn">⏸ Pause</button>
+                <button onclick="ponovnoZacni()">↻ Restart</button>
+                <a class="button-link" href="index.html">⌂ Main menu</a>
+            </div>
+        </section>
+
+        <div id="map"></div>
+        <p id="message">Premikaj številke v prazno polje. Uporabi tudi puščice na tipkovnici.</p>
+    </div>
+
+    <div id="pause-screen" class="overlay hidden">
+        <div class="popup"><h2>Igra je ustavljena</h2><p>Čas je za pavzo.</p><button onclick="preklopiPavzo()">Nadaljuj</button><a class="button-link" href="index.html">Main menu</a></div>
+    </div>
+
+    <div id="win-screen" class="overlay hidden">
+        <div class="popup"><h2>🎉 Čestitke!</h2><p>Igro si uspešno zaključil.</p><p id="final-stats"></p><p id="new-record"></p><button onclick="ponovnoZacni()">Igraj ponovno</button><a class="button-link" href="index.html">Main menu</a><a class="text-link" href="records.html">Vsi rekordi</a></div>
+    </div>
+
+    <script src="storage.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

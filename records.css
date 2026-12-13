@@ -1,0 +1,100 @@
+:root {
+  --cream: #fffdf4;
+  --sand: #ebdac3;
+  --ink: #333333;
+  --accent: #d8bfa0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: Arial, sans-serif;
+}
+
+#container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+header h1 {
+  font-size: 42px;
+  margin-bottom: 8px;
+}
+
+main {
+  width: 100%;
+  max-width: 1000px;
+  background: white;
+  border: 2px solid var(--sand);
+  border-radius: 12px;
+  padding: 25px;
+  text-align: center;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 650px;
+}
+
+th,
+td {
+  padding: 13px 10px;
+  border-bottom: 1px solid var(--sand);
+}
+
+th {
+  background: var(--sand);
+}
+
+button {
+  margin: 18px 5px 0;
+  padding: 12px 18px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: var(--sand);
+  color: var(--ink);
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--accent);
+}
+
+.clear-btn {
+  background: #f1d5d0;
+}
+
+.hidden {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 34px;
+  }
+  
+  main {
+    padding: 15px;
+  }
+  
+}
