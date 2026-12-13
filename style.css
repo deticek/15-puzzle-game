@@ -1,32 +1,54 @@
+:root{
+  --cream: #FFFDF4;
+  --sand: #EBDAC3;
+  --ink: #333333;
+  --accent: #EBDAC3;   
+}
+
 body{
-    background-color: aqua;
+    background-color: var(--cream);
+    margin: 0;
 }
 
-#map{
-    border: 5px solid;
-    position: absolute;
-    top: 50%;
-    left:25%;
-    height: 500px;
-    width:500px;
-    transform: translate(25%, -50%);
-}
-
-button{
-    width: 25%;
-    height: 25%;
-    float:left;
-    background-color: blue;
-    color: white;
-    font-size: xx-large;
+#container{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    gap: 15px;
 }
 
 #show{
-    position: absolute;
-    margin: 10px;
-    border:2px solid black;
+    border: 2px solid var(--ink);
+    border-radius: 8px;
     padding: 10px;
-    width: 350px;
+    width: 410px;
+    background-color: var(--accent);
+}
+
+#map{
+    display: grid;
+    grid-template-columns: repeat(4, 100px);
+    grid-template-rows: repeat(4, 100px);
+    gap: 5px;
+    width: fit-content;
+    height: fit-content;
+    border: 5px solid var(--ink);
+    border-radius: 8px;
+    padding: 5px;
+    margin: 0;
+    background-color: var(--sand);
+}
+
+button{
+    width: 100px;
+    height: 100px;
+    background-color: var(--cream);
+    color: var(--ink);
+    font-size: xx-large;
+    border: 2px solid var(--ink);
+    border-radius: 8px ;
 }
 
 #time, #stpotez{
@@ -36,7 +58,7 @@ button{
 
 #res{
     width: 100%;
-    background: #000;
-    color: white;
+    background: var(--cream);
+    color: var(--ink);
     padding: 5px;
 }

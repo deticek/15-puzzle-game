@@ -32,21 +32,24 @@ function izpis(){
             div.setAttribute("onclick","premakni("+map[i][j]+")");
             div.textContent = map[i][j];
             if(map[i][j]===0){
-                
-                div.style.color="blue";
+                div.style.color="#00000000";
             }
             
 
             m.appendChild(div);
         }
-        
-        m.appendChild(document.createElement("br"));
     }
 }
 
 var sgame=true;
 var ending=false;
 var cet;
+
+function resetCas(){
+    clearInterval(cet);
+    cas.innerHTML="Čas: 0";
+    sgame=true;
+}
 
 function izcas(){
 var cass={
@@ -65,7 +68,20 @@ cet=setInterval(function(){
             cass.h++;
             cass.h=0;
         }
-        cas.innerHTML="Čas: "+cass.h+":"+cass.m+":"+cass.s;
+        
+        var izpisCas = "";
+
+        if(cass.h>0){
+            izpisCas += cass.h+":";
+        }
+
+        if(cass.m>0 || cass.h>0){
+            izpisCas += cass.m+":";
+        }
+
+        izpisCas += cass.s;
+
+        cas.innerHTML="Čas: "+izpisCas;
  
 }, 1000);
     
@@ -131,6 +147,11 @@ function premakni(st) {
 }
 
 function nakljucno() {
+
+    resetCas();
+    potezee=0;
+    korak.innerHTML="Število opravljenih potez: 0";
+
     let m = [];
 
     do {
